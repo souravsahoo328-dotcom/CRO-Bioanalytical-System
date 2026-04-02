@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CRO Bioanalytical System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loginPage" class="login-page">
+    <div class="login-card">
+      <h2>Welcome to BioTrack CRO</h2>
+      <input id="loginName" type="text" placeholder="Enter full name" value="Sourav Sahoo" />
+      <input id="loginEmail" type="email" placeholder="Enter email" value="sourav@example.com" />
+      <button onclick="doLogin()">Sign In</button>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">🧪</div>
+        <div>
+          <div class="brand-title">BioTrack</div>
+          <div class="brand-subtitle">CRO Lab</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" onclick="showSection('dashboard')">🏠 Dashboard</button>
+        <button class="nav-item" onclick="showSection('gantt')">📊 Projects</button>
+        <button class="nav-item" onclick="showSection('samples')">🧪 Samples</button>
+        <button class="nav-item" onclick="showSection('messages')">💬 Communications</button>
+        <button class="nav-item" onclick="showSection('alerts')">🚨 Alerts</button>
+      </nav>
+      <div class="sidebar-meta">
+        <span class="meta-pill">Q2 2026 • 12 Active Studies</span>
+      </div>
+      <footer class="sidebar-footer">
+        <div class="user-chip" id="userAvatar">SS</div>
+        <div>
+          <div id="userName">Sourav Sahoo</div>
+          <div class="user-role">Project Manager</div>
+        </div>
+      </footer>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="search-box"><span>🔎</span><input placeholder="Search ..."></div>
+        <div class="top-actions">
+          <div class="status-pill">Q2 2026 • 12 Active Studies</div>
+          <button class="primary-btn" onclick="openProjectModal()">+ New Project</button>
+          <button class="secondary-btn" onclick="doLogout()">Logout</button>
+          <div class="avatar" id="topAvatar">SS</div>
+        </div>
+      </header>
+
+      <main class="main">
+        <section id="dashboard" class="section">
+          <h1>Dashboard Overview</h1>
+          <div class="kpi">
+            <div>Active Projects<br><b>15</b></div>
+            <div>Ongoing Tasks<br><b>42</b></div>
+            <div>Delayed Tasks<br><b>5</b></div>
+            <div>Completion<br><b>72%</b></div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card gantt-card">
+              <div class="gantt-header">
+                <div class="gantt-title">
+                  <h2>Auto-Generated Gantt Chart</h2>
+                  <div class="gantt-controls">
+                    <button class="gantt-btn active" onclick="switchTimeline('ast')">Ast</button>
+                    <button class="gantt-btn" onclick="switchTimeline('april')">April</button>
+                    <button class="gantt-btn calendar" onclick="openDatePicker()">📅</button>
+                  </div>
+                </div>
+                <div class="gantt-timeline-header" id="ganttTimelineHeader"></div>
+              </div>
+              <div class="gantt-container">
+                <div class="gantt-labels" id="ganttLabels"></div>
+                <div id="dashboardGanttChart" class="gantt"></div>
+              </div>
+            </div>
+            <div class="card right-panel">
+              <h2>Overall Progress</h2>
+              <svg class="progress-ring-svg" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="90" class="progress-bg"></circle>
+                <circle cx="100" cy="100" r="90" class="progress-fill-green" style="stroke-dashoffset: 27;"></circle>
+                <circle cx="100" cy="100" r="90" class="progress-fill-cyan" style="stroke-dashoffset: 95;"></circle>
+                <circle cx="100" cy="100" r="90" class="progress-fill-orange" style="stroke-dashoffset: 163;"></circle>
+                <text x="100" y="100" class="progress-text">76%</text>
+              </svg>
+              <div class="progress-legend-items">
+                <div class="legend-item">
+                  <div class="legend-color" style="background: #22c55e;"></div>
+                  <div class="legend-label">Overall Progress<br><span>70%</span></div>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color" style="background: #0ea5e9;"></div>
+                  <div class="legend-label">Budget Estimate<br><span>88%</span></div>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color" style="background: #f59e0b;"></div>
+                  <div class="legend-label">$1.6M | 3.32k</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h2>Upcoming Deadlines</h2>
+              <ul><li>Test Drug Preparation - Apr 25</li><li>Sample Preparation - Apr 27</li></ul>
+            </div>
+            <div class="card">
+              <h2>Overdue Tasks</h2>
+              <ul><li>Review Stability Testing Data</li><li>QC Review of Test Batch</li></ul>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h2>Mini Gantt</h2>
+              <div id="miniGantt"></div>
+            </div>
+            <div class="card">
+              <h2>Alerts</h2>
+              <div id="alertBox"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="gantt" class="section hidden">
+          <h1>Full Gantt Chart</h1>
+          <div id="ganttChart" class="gantt"></div>
+        </section>
+
+        <section id="samples" class="section hidden">
+          <h1>Sample Tracker</h1>
+          <table>
+            <tr><th>ID</th><th>Study</th><th>Status</th></tr>
+            <tr><td>S001</td><td>PK Study</td><td>In Analysis</td></tr>
+            <tr><td>S002</td><td>BA Study</td><td>QC Hold</td></tr>
+          </table>
+        </section>
+
+        <section id="messages" class="section hidden">
+          <h1>Communications</h1>
+          <div class="chat"><div id="chatBox"></div><input id="msgInput" placeholder="Type message..."><button onclick="sendMsg()">Send</button></div>
+        </section>
+
+        <section id="alerts" class="section hidden">
+          <h1>Alerts</h1>
+          <div id="allAlerts"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="projectModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add New Project</h3>
+        <button class="modal-close" onclick="closeProjectModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <label>Name<input id="name" type="text" placeholder="Project name"></label>
+        <label>Status<select id="status"><option value="On Track">On Track</option><option value="At Risk">At Risk</option><option value="Delayed">Delayed</option></select></label>
+        <label>Start<input id="start" type="date"></label>
+        <label>End<input id="end" type="date"></label>
+      </div>
+      <div class="modal-actions">
+        <button class="secondary-btn" onclick="closeProjectModal()">Cancel</button>
+        <button class="primary-btn" onclick="addProject()">Add</button>
+      </div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
